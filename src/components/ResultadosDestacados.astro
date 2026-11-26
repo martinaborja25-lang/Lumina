@@ -1,0 +1,54 @@
+---
+/*
+  Sección de resultados destacados en la página de inicio (3 fotografías).
+*/
+import { Image } from "astro:assets";
+import Seccion from "./ui/Seccion.astro";
+import Boton from "./ui/Boton.astro";
+import res01 from "../assets/resultado-01.jpeg";
+import res02 from "../assets/resultado-02.jpeg";
+import res03 from "../assets/resultado-03.jpeg";
+
+const destacados = [
+  {
+    imagen: res01,
+    titulo: "Horizonte de Quito",
+    descripcion: "Captura urbana al caer la tarde con tonos rosados sobre el Pichincha.",
+    alt: "Vista panorámica de edificios en Quito al atardecer con cielo rosado y montañas",
+  },
+  {
+    imagen: res02,
+    titulo: "Arquitectura nocturna",
+    descripcion: "Iluminación cálida y contraste definido en el centro histórico de Quito.",
+    alt: "Fachada iluminada de la Basílica del Voto Nacional en Quito durante la noche",
+  },
+  {
+    imagen: res03,
+    titulo: "Cobertura de espacios",
+    descripcion: "Fotografía de ambiente y locaciones para eventos sociales y corporativos.",
+    alt: "Salón de eventos con ventanal panorámico hacia las montañas de Quito al atardecer",
+  },
+];
+---
+
+<Seccion id="resultados-destacados" etiqueta="01 · Portafolio" titulo="Resultados destacados">
+  <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-revelar-cascada>
+    {destacados.map((item) => (
+      <li class="tarjeta-lumina flex flex-col overflow-hidden transition duration-200 hover:-translate-y-1 hover:shadow-duro-lg">
+        <Image
+          src={item.imagen}
+          alt={item.alt}
+          class="aspect-4/5 w-full border-b-2 border-tinta object-cover"
+        />
+        <div class="p-5">
+          <h3 class="text-xl font-bold text-tinta">{item.titulo}</h3>
+          <p class="mt-2 text-sm text-gris-600">{item.descripcion}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <div class="mt-8" data-revelar>
+    <Boton href="/resultados">Ver galería completa</Boton>
+  </div>
+</Seccion>

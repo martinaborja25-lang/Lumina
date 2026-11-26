@@ -1,0 +1,106 @@
+---
+/*
+  Encabezado fijo de Lúmina con degradado de #fdaef1 a #fa85e5, borde inferior #3a0ca3
+  y menú responsive (barra en computadora, desplegable en celular).
+*/
+import { Image } from "astro:assets";
+import logo from "../assets/logo-lumina.jpg";
+
+const enlaces = [
+  { texto: "Inicio", href: "/" },
+  { texto: "Resultados", href: "/resultados" },
+  { texto: "Servicios", href: "/servicios" },
+  { texto: "Contacto", href: "/contacto" },
+];
+
+const rutaActual = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-40 border-b-2 border-tinta bg-linear-to-r from-acento-suave to-acento">
+  <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <a
+      href="/"
+      class="flex items-center gap-3 font-mono text-base font-bold tracking-widest text-tinta uppercase"
+    >
+      <Image
+        src={logo}
+        alt="Logo de Lúmina Estudio Fotográfico"
+        class="h-9 w-9 rounded-full border-2 border-tinta bg-hueso-claro object-cover"
+      />
+      <span>Lúmina</span>
+    </a>
+
+    <!-- Menú en computadora -->
+    <nav aria-label="Principal" class="hidden md:block">
+      <ul class="flex items-center gap-6 font-mono text-sm font-bold">
+        {enlaces.map((enlace) => {
+          const activo = rutaActual === enlace.href;
+          return (
+            <li>
+              <a
+                href={enlace.href}
+                class:list={[
+                  "rounded-full px-3 py-1.5 transition hover:bg-hueso-claro/70",
+                  activo && "border-2 border-tinta bg-hueso-claro",
+                ]}
+              >
+                {enlace.texto}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <!-- Botón de menú móvil -->
+    <button
+      id="boton-menu-movil"
+      type="button"
+      aria-expanded="false"
+      aria-controls="menu-movil"
+      aria-label="Abrir menú de navegación"
+      class="inline-flex items-center rounded-full border-2 border-tinta bg-hueso-claro px-4 py-1.5 font-mono text-xs font-bold tracking-wide text-tinta uppercase shadow-duro md:hidden"
+    >
+      Menú
+    </button>
+  </div>
+
+  <!-- Menú desplegable en dispositivos móviles -->
+  <nav
+    id="menu-movil"
+    aria-label="Menú móvil"
+    class="hidden border-t-2 border-tinta bg-hueso px-4 py-4 md:hidden"
+  >
+    <ul class="flex flex-col gap-3 font-mono text-sm font-bold">
+      {enlaces.map((enlace) => {
+        const activo = rutaActual === enlace.href;
+        return (
+          <li>
+            <a
+              href={enlace.href}
+              class:list={[
+                "block rounded-full border-2 border-tinta px-4 py-2 text-center text-tinta transition hover:bg-acento-suave",
+                activo ? "bg-acento" : "bg-hueso-claro",
+              ]}
+            >
+              {enlace.texto}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const boton = document.getElementById("boton-menu-movil");
+  const menu = document.getElementById("menu-movil");
+
+  if (boton && menu) {
+    boton.addEventListener("click", () => {
+      const abierto = boton.getAttribute("aria-expanded") === "true";
+      boton.setAttribute("aria-expanded", String(!abierto));
+      menu.classList.toggle("hidden");
+    });
+  }
+</script>

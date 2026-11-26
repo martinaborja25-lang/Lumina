@@ -1,0 +1,27 @@
+---
+/*
+  Llamado a agendar una sesión al final de la página de inicio.
+*/
+import Seccion from "./ui/Seccion.astro";
+import Boton from "./ui/Boton.astro";
+---
+
+<Seccion id="agendar" etiqueta="03 · Reserva" titulo="¿Listos para crear tus próximas fotos?">
+  <div class="tarjeta-lumina bg-acento-suave/40 p-8 sm:p-10" data-revelar>
+    <p class="max-w-2xl text-base leading-relaxed text-tinta sm:text-lg">
+      Trabajamos en Quito con sesiones dirigidas por dos miradas complementarias para lograr
+      resultados auténticos y cuidados en cada detalle.
+    </p>
+    <div class="mt-6 flex flex-wrap gap-4">
+      <Boton href="/contacto">Agendar sesión</Boton>
+      <Boton
+        href="https://wa.me/593995278520"
+        variante="secundario"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Escribir por WhatsApp
+      </Boton>
+    </div>
+  </div>
+</Seccion>

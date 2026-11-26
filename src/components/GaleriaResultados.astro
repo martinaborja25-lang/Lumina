@@ -1,0 +1,99 @@
+---
+/*
+  Galería completa de resultados para la página /resultados.
+  Incluye el único <h1> de la página y cuadrícula de 7 fotografías reales.
+*/
+import { Image } from "astro:assets";
+import Boton from "./ui/Boton.astro";
+import fotoHero from "../assets/foto-hero.jpeg";
+import res01 from "../assets/resultado-01.jpeg";
+import res02 from "../assets/resultado-02.jpeg";
+import res03 from "../assets/resultado-03.jpeg";
+import res04 from "../assets/resultado-04.jpeg";
+import res05 from "../assets/resultado-05.jpeg";
+import res06 from "../assets/resultado-06.jpeg";
+
+const galeria = [
+  {
+    imagen: fotoHero,
+    titulo: "Retrato al atardecer",
+    descripcion: "Sesión exterior en terraza con luz natural suave y fondo urbano de Quito.",
+    alt: "Retrato de mujer con camisa blanca y ojos cerrados disfrutando el atardecer en Quito",
+  },
+  {
+    imagen: res04,
+    titulo: "Retrato nocturno editorial",
+    descripcion: "Juego de luces urbanas nocturnas con encuadre vertical de medio cuerpo.",
+    alt: "Retrato nocturno de mujer con blusa blanca de encaje frente a las luces de la ciudad",
+  },
+  {
+    imagen: res05,
+    titulo: "Perfil con luces de ciudad",
+    descripcion: "Composición lateral aprovechando el bokeh urbano como fondo.",
+    alt: "Retrato de perfil de mujer en terraza nocturna con edificios iluminados detrás",
+  },
+  {
+    imagen: res06,
+    titulo: "Expresión y luz cálida",
+    descripcion: "Retrato cercano con iluminación cálida y profundidad de campo suave.",
+    alt: "Retrato nocturno en terraza con mirada lateral y fondo urbano desenfocado",
+  },
+  {
+    imagen: res01,
+    titulo: "Atardecer en Quito",
+    descripcion: "Paisaje urbano con tonos rosados sobre la cordillera y edificios modernos.",
+    alt: "Panorámica urbana de Quito al atardecer con cielo rosado y el volcán Pichincha",
+  },
+  {
+    imagen: res02,
+    titulo: "Basílica de noche",
+    descripcion: "Fotografía arquitectónica nocturna destacando detalles góticos iluminados.",
+    alt: "Fachada iluminada de la Basílica del Voto Nacional en Quito durante la noche",
+  },
+  {
+    imagen: res03,
+    titulo: "Espacios y eventos",
+    descripcion: "Captura ambiental de salón de eventos con vista panorámica al atardecer.",
+    alt: "Interior de salón de eventos con luces cálidas y ventanal hacia las montañas de Quito",
+  },
+];
+---
+
+<section class="border-b-2 border-gris-200">
+  <div class="mx-auto max-w-5xl px-4 py-14 sm:px-6 md:py-20">
+    <p class="font-mono text-xs font-bold tracking-widest text-gris-600 uppercase" data-revelar>
+      Portafolio Lúmina
+    </p>
+    <h1 class="titulo-principal mt-2 text-4xl font-bold text-tinta sm:text-5xl" data-revelar>
+      Nuestros <span class="bg-acento px-2">resultados</span>
+    </h1>
+    <p class="mt-4 max-w-2xl text-base text-gris-600 sm:text-lg" data-revelar>
+      Una selección de retratos, fotografía urbana y cobertura de espacios realizados en Quito por
+      Bianca Torres y Martina Borja.
+    </p>
+
+    <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-revelar-cascada>
+      {galeria.map((foto) => (
+        <li class="tarjeta-lumina flex flex-col overflow-hidden transition duration-200 hover:-translate-y-1 hover:shadow-duro-lg">
+          <Image
+            src={foto.imagen}
+            alt={foto.alt}
+            class="aspect-4/5 w-full border-b-2 border-tinta object-cover"
+          />
+          <div class="p-5">
+            <h2 class="text-xl font-bold text-tinta">{foto.titulo}</h2>
+            <p class="mt-2 text-sm text-gris-600">{foto.descripcion}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <div
+      class="tarjeta-lumina mt-12 flex flex-wrap items-center justify-between gap-4 bg-acento-suave/30 p-6"
+      data-revelar
+    >
+      <p class="text-base font-bold text-tinta">¿Te gustaría una sesión con este estilo?</p>
+      <Boton href="/contacto">Ir a Contacto</Boton>
+    </div>
+  </div>
+</section>

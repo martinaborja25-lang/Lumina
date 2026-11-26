@@ -1,0 +1,108 @@
+/*
+  Hoja de estilos global de Lúmina.
+  Tokens de diseño: 7 colores del plan, tipografías locales, bordes de 2px y sombras sólidas.
+*/
+
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   1. Tipografías locales (sin URLs externas)
+   --------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Righteous";
+  src: url("/fonts/Righteous/Righteous-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/SpaceGrotesk-Variable.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/JetBrainsMono-Variable.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------------------------------------------------------------
+   2. Tokens de diseño (Paleta de 7 colores del Plan Lúmina)
+   --------------------------------------------------------------- */
+
+@theme {
+  --color-*: initial;
+
+  --color-hueso: #f8f5f2;
+  --color-tinta: #3a0ca3;
+  --color-acento: #fa85e5;
+  --color-acento-suave: #fdaef1;
+  --color-hueso-claro: #ffffff;
+  --color-gris-200: #ebe4df;
+  --color-gris-600: #5c3d8c;
+
+  --color-acento-oscuro: #fa85e5;
+  --color-gris-800: #3a0ca3;
+
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-titulo: "BBH Bogle Estática", "Righteous", "Space Grotesk", sans-serif;
+
+  --shadow-duro: 4px 4px 0 0 #3a0ca3;
+  --shadow-duro-lg: 6px 6px 0 0 #3a0ca3;
+}
+
+/* ---------------------------------------------------------------
+   3. Estilos base
+   --------------------------------------------------------------- */
+
+@layer base {
+  html {
+    @apply bg-hueso font-sans text-tinta antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titulo);
+    text-wrap: balance;
+  }
+
+  ::selection {
+    @apply bg-acento text-tinta;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-tinta);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  html.animar [data-revelar],
+  html.animar [data-revelar-cascada] > * {
+    opacity: 0;
+  }
+}
+
+.titulo-principal {
+  font-family: var(--font-titulo);
+}
+
+.tarjeta-lumina {
+  border: 2px solid var(--color-tinta);
+  border-radius: 12px;
+  background-color: var(--color-hueso-claro);
+  box-shadow: var(--shadow-duro);
+}

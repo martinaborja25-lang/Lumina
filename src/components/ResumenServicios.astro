@@ -1,0 +1,52 @@
+---
+/*
+  Resumen de servicios en la página de inicio.
+*/
+import Seccion from "./ui/Seccion.astro";
+import Boton from "./ui/Boton.astro";
+
+const servicios = [
+  {
+    numero: "01",
+    nombre: "Retratos personales y parejas",
+    detalle:
+      "Sesiones en exteriores o locación con dirección natural y entrega editada en alta resolución.",
+  },
+  {
+    numero: "02",
+    nombre: "Eventos y celebraciones",
+    detalle: "Cobertura documental de momentos clave, detalles del espacio e invitados.",
+  },
+  {
+    numero: "03",
+    nombre: "Fotografía para marcas y productos",
+    detalle: "Imágenes pensadas para redes sociales, catálogos y sitios web con identidad propia.",
+  },
+];
+---
+
+<Seccion
+  id="resumen-servicios"
+  etiqueta="02 · Servicios"
+  titulo="Sesiones fotográficas de alta calidad"
+>
+  <ul class="grid gap-6 md:grid-cols-3" data-revelar-cascada>
+    {servicios.map((servicio) => (
+      <li class="tarjeta-lumina flex flex-col justify-between p-6 transition duration-200 hover:-translate-y-1">
+        <div>
+          <span class="inline-block rounded-full border-2 border-tinta bg-acento-suave px-3 py-0.5 font-mono text-xs font-bold text-tinta">
+            {servicio.numero}
+          </span>
+          <h3 class="mt-4 text-xl font-bold text-tinta">{servicio.nombre}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-gris-600">{servicio.detalle}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <div class="mt-8" data-revelar>
+    <Boton href="/servicios" variante="secundario">
+      Conocer todos los servicios
+    </Boton>
+  </div>
+</Seccion>

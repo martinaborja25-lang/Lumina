@@ -1,0 +1,49 @@
+---
+/*
+  Portada (Hero) de la página de inicio de Lúmina.
+  Contiene el único <h1> de la página de inicio.
+*/
+import { Image } from "astro:assets";
+import Boton from "./ui/Boton.astro";
+import fotoHero from "../assets/foto-hero.jpeg";
+---
+
+<section id="inicio" class="border-b-2 border-gris-200">
+  <div class="mx-auto grid max-w-5xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 md:items-center md:py-20">
+    <div>
+      <p class="font-mono text-xs font-bold tracking-widest text-gris-600 uppercase" data-revelar>
+        Lúmina · Estudio Fotográfico · Quito
+      </p>
+
+      <h1
+        class="titulo-principal mt-3 text-4xl leading-tight font-bold text-tinta sm:text-5xl md:text-6xl"
+        data-revelar
+      >
+        Fotografía con <span class="bg-acento px-2">identidad</span> en Quito
+      </h1>
+
+      <p class="mt-5 text-base leading-relaxed text-gris-600 sm:text-lg" data-revelar>
+        Bianca Torres y Martina Borja: sesiones fotográficas de alta calidad para retratos, eventos
+        y marcas.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-4" data-revelar>
+        <Boton href="/resultados">Ver resultados</Boton>
+        <Boton href="/servicios" variante="secundario">
+          Nuestros servicios
+        </Boton>
+      </div>
+    </div>
+
+    <div
+      class="tarjeta-lumina overflow-hidden p-2 transition duration-200 hover:-translate-y-1"
+      data-revelar
+    >
+      <Image
+        src={fotoHero}
+        alt="Retrato editorial al atardecer en terraza de Quito con vista a la ciudad"
+        class="block h-auto w-full rounded-lg object-cover"
+      />
+    </div>
+  </div>
+</section>

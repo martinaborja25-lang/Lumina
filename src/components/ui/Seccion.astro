@@ -1,0 +1,29 @@
+---
+/*
+  Contenedor estándar para secciones de Lúmina.
+*/
+
+interface Props {
+  id?: string;
+  etiqueta?: string;
+  titulo?: string;
+}
+
+const { id, etiqueta, titulo } = Astro.props;
+---
+
+<section id={id} class="border-b-2 border-gris-200">
+  <div class="mx-auto max-w-5xl px-4 py-14 sm:px-6 md:py-20">
+    {etiqueta && (
+      <p class="font-mono text-xs font-bold tracking-widest text-gris-600 uppercase">{etiqueta}</p>
+    )}
+    {titulo && (
+      <h2 class="mt-2 text-3xl font-bold tracking-tight text-tinta md:text-4xl" data-revelar>
+        {titulo}
+      </h2>
+    )}
+    <div class:list={[titulo && "mt-8"]}>
+      <slot />
+    </div>
+  </div>
+</section>

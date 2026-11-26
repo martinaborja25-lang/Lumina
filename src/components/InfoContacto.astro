@@ -1,0 +1,107 @@
+---
+/*
+  Sección de presentación del equipo y datos de contacto para /contacto.
+*/
+import { Image } from "astro:assets";
+import Boton from "./ui/Boton.astro";
+import fotoEquipo from "../assets/resultado-04.jpeg";
+---
+
+<section class="border-b-2 border-gris-200">
+  <div class="mx-auto max-w-5xl px-4 py-14 sm:px-6 md:py-20">
+    <p class="font-mono text-xs font-bold tracking-widest text-gris-600 uppercase" data-revelar>
+      Nosotros y contacto
+    </p>
+    <h1 class="titulo-principal mt-2 text-4xl font-bold text-tinta sm:text-5xl" data-revelar>
+      Hablemos de tu <span class="bg-acento px-2">sesión</span>
+    </h1>
+
+    <div class="mt-10 grid gap-8 md:grid-cols-2 md:items-start">
+      <div class="tarjeta-lumina overflow-hidden p-2" data-revelar>
+        <Image
+          src={fotoEquipo}
+          alt="Retrato nocturno realizado por Lúmina Estudio en Quito"
+          class="block h-auto w-full rounded-lg object-cover"
+        />
+      </div>
+
+      <div class="space-y-6" data-revelar>
+        <div class="tarjeta-lumina p-6">
+          <h2 class="text-2xl font-bold text-tinta">Bianca Torres y Martina Borja</h2>
+          <p class="mt-2 text-base leading-relaxed text-gris-600">
+            Somos Lúmina, un estudio fotográfico colaborativo en <strong>Quito, Ecuador</strong>.
+            Combinamos nuestras dos miradas para crear sesiones fotográficas de alta calidad para
+            personas, parejas, eventos y marcas locales.
+          </p>
+        </div>
+
+        <div class="tarjeta-lumina p-6">
+          <h2 class="text-xl font-bold text-tinta">Canales directos</h2>
+          <ul class="mt-3 space-y-2 text-sm text-tinta">
+            <li>
+              <strong>Ubicación:</strong> Quito, Ecuador
+            </li>
+            <li>
+              <strong>Correo electrónico:</strong>{" "}
+              <a href="mailto:bmtorresc2004@gmail.com" class="underline underline-offset-4">
+                bmtorresc2004@gmail.com
+              </a>
+            </li>
+            <li>
+              <strong>Teléfonos:</strong>{" "}
+              <a href="tel:+593995278520" class="underline underline-offset-4">
+                0995278520
+              </a>
+              {" / "}
+              <a href="tel:+593994169399" class="underline underline-offset-4">
+                099 416 9399
+              </a>
+            </li>
+          </ul>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <Boton href="mailto:bmtorresc2004@gmail.com">Enviar correo</Boton>
+            <Boton
+              href="https://wa.me/593995278520"
+              variante="secundario"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp 0995278520
+            </Boton>
+            <Boton
+              href="https://wa.me/593994169399"
+              variante="secundario"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp 099 416 9399
+            </Boton>
+          </div>
+        </div>
+
+        <div class="tarjeta-lumina p-6">
+          <h2 class="text-xl font-bold text-tinta">Instagram</h2>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <Boton
+              href="https://www.instagram.com/bianca_torres_c?rpxt=am85Z3g5cm9oMmQ2&utm_source=qr"
+              variante="secundario"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              @bianca_torres_c
+            </Boton>
+            <Boton
+              href="https://www.instagram.com/martii_borja?vrfl=MW44OXF0bHhpNzRpdg=="
+              variante="secundario"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              @martii_borja
+            </Boton>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

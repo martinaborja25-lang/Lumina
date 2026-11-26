@@ -1,0 +1,51 @@
+---
+/*
+  Pasos del trabajo fotográfico para /servicios.
+*/
+import Seccion from "./ui/Seccion.astro";
+import Boton from "./ui/Boton.astro";
+
+const pasos = [
+  {
+    numero: "01",
+    titulo: "Conversación inicial",
+    detalle:
+      "Definimos el tipo de sesión, la locación en Quito, el estilo visual y el horario ideal.",
+  },
+  {
+    numero: "02",
+    titulo: "Día de la sesión",
+    detalle:
+      "Trabajamos con dirección cercana para que te sientas cómodo y cada toma tenga intención.",
+  },
+  {
+    numero: "03",
+    titulo: "Selección y entrega",
+    detalle:
+      "Editamos las fotografías cuidando el color y te entregamos la galería digital lista para compartir.",
+  },
+];
+---
+
+<Seccion id="proceso" etiqueta="Cómo trabajamos" titulo="Pasos de tu sesión">
+  <ol class="grid gap-6 md:grid-cols-3" data-revelar-cascada>
+    {pasos.map((paso) => (
+      <li class="tarjeta-lumina p-6">
+        <span class="inline-block rounded-full border-2 border-tinta bg-acento px-3 py-0.5 font-mono text-xs font-bold text-tinta">
+          Paso {paso.numero}
+        </span>
+        <h3 class="mt-4 text-xl font-bold text-tinta">{paso.titulo}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-gris-600">{paso.detalle}</p>
+      </li>
+    ))}
+  </ol>
+
+  <div class="mt-10 flex flex-wrap gap-4" data-revelar>
+    <Boton href="https://wa.me/593995278520" target="_blank" rel="noopener noreferrer">
+      Cotizar por WhatsApp
+    </Boton>
+    <Boton href="/contacto" variante="secundario">
+      Ver datos de contacto
+    </Boton>
+  </div>
+</Seccion>

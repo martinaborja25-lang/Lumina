@@ -1,0 +1,70 @@
+---
+/*
+  Lista de servicios fotográficos para /servicios.
+*/
+import { Image } from "astro:assets";
+import Boton from "./ui/Boton.astro";
+import fotoRetrato from "../assets/foto-hero.jpeg";
+import fotoEventos from "../assets/resultado-03.jpeg";
+import fotoMarcas from "../assets/resultado-01.jpeg";
+
+const servicios = [
+  {
+    imagen: fotoRetrato,
+    alt: "Retrato personal en exteriores al atardecer en Quito",
+    nombre: "Retratos personales y parejas",
+    descripcion:
+      "Sesiones guiadas en locaciones de Quito o exteriores, enfocadas en poses naturales, luz favorecedora y edición profesional.",
+  },
+  {
+    imagen: fotoEventos,
+    alt: "Salón de eventos iluminado con vista panorámica al atardecer",
+    nombre: "Eventos y celebraciones",
+    descripcion:
+      "Cobertura completa de reuniones sociales, graduaciones y encuentros especiales, cuidando tanto el ambiente como los momentos espontáneos.",
+  },
+  {
+    imagen: fotoMarcas,
+    alt: "Fotografía urbana y de entorno para marcas en Quito",
+    nombre: "Fotografía para marcas y productos",
+    descripcion:
+      "Contenido visual pensado para emprendimientos y negocios locales que buscan mostrar sus productos y espacios con identidad propia.",
+  },
+];
+---
+
+<section class="border-b-2 border-gris-200">
+  <div class="mx-auto max-w-5xl px-4 py-14 sm:px-6 md:py-20">
+    <p class="font-mono text-xs font-bold tracking-widest text-gris-600 uppercase" data-revelar>
+      Catálogo de servicios
+    </p>
+    <h1 class="titulo-principal mt-2 text-4xl font-bold text-tinta sm:text-5xl" data-revelar>
+      Servicios <span class="bg-acento px-2">fotográficos</span>
+    </h1>
+    <p class="mt-4 max-w-2xl text-base text-gris-600 sm:text-lg" data-revelar>
+      Sesiones fotográficas de alta calidad dirigidas por dos miradas complementarias en Quito,
+      Ecuador.
+    </p>
+
+    <ul class="mt-10 grid gap-6 md:grid-cols-3" data-revelar-cascada>
+      {servicios.map((servicio) => (
+        <li class="tarjeta-lumina flex flex-col justify-between overflow-hidden transition duration-200 hover:-translate-y-1 hover:shadow-duro-lg">
+          <div>
+            <Image
+              src={servicio.imagen}
+              alt={servicio.alt}
+              class="aspect-4/3 w-full border-b-2 border-tinta object-cover"
+            />
+            <div class="p-6">
+              <h2 class="text-xl font-bold text-tinta">{servicio.nombre}</h2>
+              <p class="mt-3 text-sm leading-relaxed text-gris-600">{servicio.descripcion}</p>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <Boton href="/contacto">Cotizar sesión</Boton>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
