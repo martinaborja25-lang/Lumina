@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
+  site: "https://Lumina.pages.dev",
   image: {
     service: passthroughImageService(),
   },
