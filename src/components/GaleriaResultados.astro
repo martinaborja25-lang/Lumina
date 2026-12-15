@@ -5,6 +5,7 @@
 */
 import { Image } from "astro:assets";
 import Boton from "./ui/Boton.astro";
+import ComparadorFotografico from "./ComparadorFotografico.astro";
 import fotoHero from "../assets/foto-hero.jpeg";
 import res01 from "../assets/resultado-01.jpeg";
 import res02 from "../assets/resultado-02.jpeg";
@@ -87,6 +88,8 @@ const galeria = [
         </li>
       ))}
     </ul>
+
+    <ComparadorFotografico />
 
     <div
       class="tarjeta-lumina mt-12 flex flex-wrap items-center justify-between gap-4 bg-acento-suave/30 p-6"
