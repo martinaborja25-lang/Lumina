@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tu-repositorio.pages.dev/sitemap-index.xml

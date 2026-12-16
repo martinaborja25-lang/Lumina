@@ -1,0 +1,23 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Seccion from "../components/ui/Seccion.astro";
+import Boton from "../components/ui/Boton.astro";
+---
+
+<Layout title="Página no encontrada · Lumina">
+  <Seccion>
+    <div class="py-24 md:py-32">
+      <p class="text-sm tracking-widest text-texto-suave uppercase">Error 404</p>
+
+      <h1 class="mt-4 text-5xl md:text-7xl">Esta página no existe</h1>
+
+      <p class="mt-6 max-w-xl text-lg text-texto-suave">
+        La dirección está mal escrita o la página ya no está.
+      </p>
+
+      <div class="mt-10">
+        <Boton href="/">Volver al inicio</Boton>
+      </div>
+    </div>
+  </Seccion>
+</Layout>

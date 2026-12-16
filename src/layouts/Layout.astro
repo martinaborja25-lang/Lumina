@@ -19,6 +19,13 @@ const imagenOG = new URL("/og.jpg", Astro.site).href;
 const sitio = {
   nombre: "Lumina",
 };
+const datosMarca = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: sitio.nombre,
+  url: Astro.site?.href,
+  logo: new URL("/web-app-manifest-512x512.png", Astro.site).href,
+};
 ---
 
 <!doctype html>
@@ -51,7 +58,7 @@ const sitio = {
       crossorigin
     />
     <title>{title}</title>
-
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(datosMarca)} />
     <!-- Activa el estado inicial de las animaciones antes de pintar la página -->
     <script is:inline>
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
