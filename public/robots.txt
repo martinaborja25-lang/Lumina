@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tu-repositorio.pages.dev/sitemap-index.xml
+Sitemap: https://lumina-bym.pages.dev/sitemap-index.xml

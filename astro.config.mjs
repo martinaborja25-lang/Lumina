@@ -6,7 +6,7 @@ import sitemap from "@astrojs/sitemap";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://Lumina.pages.dev",
+  site: "https://lumina-bym.pages.dev",
 
   image: {
     service: passthroughImageService(),
